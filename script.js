@@ -144,6 +144,14 @@ const TYPING_PHRASES = [
   "bertumbuh sedikit demi sedikit."
 ];
 
+const GALLERY_ITEMS = [
+  { src: "images/1.png", title: "Galeri 01", alt: "Dokumentasi Galeri 1" },
+  { src: "images/2.png", title: "Galeri 02", alt: "Dokumentasi Galeri 2" },
+  { src: "images/3.png", title: "Galeri 03", alt: "Dokumentasi Galeri 3" },
+  { src: "images/4.png", title: "Galeri 04", alt: "Dokumentasi Galeri 4" },
+  { src: "images/ghozy.png", title: "Galeri 05", alt: "Dokumentasi Galeri 5" }
+];
+
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   initPreloader();
@@ -154,7 +162,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollEffects();
   initRevealObserver();
   initProjects();
+  initGallery();
   initModal();
+  initImageLightbox();
 });
 
 /* ---------- 0. PRELOADER WITH LOGO.PNG (ZOOM TRANSITION) ---------- */
@@ -709,8 +719,226 @@ function initModal() {
   });
 
   window.addEventListener("keydown", (e) => {
+    const lightbox = document.getElementById("imageLightbox");
+    if (lightbox && lightbox.classList.contains("open")) return;
     if (e.key === "Escape" && backdrop.classList.contains("open")) {
       closeModal();
+    }
+  });
+}
+
+/* ---------- 9. GALLERY AUTO-SLIDER & SIDE CONTROLS ---------- */
+function getGalleryPlaceholder(label) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e7d5be"/><stop offset="100%" stop-color="#b6865c"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><circle cx="400" cy="255" r="72" fill="#fffaf3" opacity="0.72"/><path d="M230 470c38-88 106-132 170-132s132 44 170 132" fill="#fffaf3" opacity="0.72"/><text x="400" y="535" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#2c1d13">${label}</text></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
+function initGallery() {
+  const viewport = document.getElementById("galleryViewport");
+  const track = document.getElementById("galleryTrack");
+  const prevBtn = document.getElementById("galleryPrev");
+  const nextBtn = document.getElementById("galleryNext");
+  const dotsContainer = document.getElementById("galleryDots");
+  if (!viewport || !track || !prevBtn || !nextBtn || !dotsContainer) return;
+
+  track.innerHTML = "";
+  GALLERY_ITEMS.forEach((item, idx) => {
+    const slide = document.createElement("article");
+    slide.className = "gallery-slide";
+
+    const num = String(idx + 1).padStart(2, "0");
+    const fallbackSrc = getGalleryPlaceholder(item.title);
+
+    slide.innerHTML = `
+      <div class="gallery-thumb">
+        <img src="${item.src}" alt="${item.alt}" loading="lazy" />
+      </div>
+      <div class="gallery-meta">
+        <span class="gallery-title">${item.title}</span>
+        <span class="gallery-index">${num} / ${String(GALLERY_ITEMS.length).padStart(2, "0")}</span>
+      </div>
+    `;
+
+    const img = slide.querySelector("img");
+    img.addEventListener("error", () => {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "1";
+      img.src = fallbackSrc;
+    });
+
+    track.appendChild(slide);
+  });
+
+  let currentIndex = 0;
+  let autoTimer = null;
+  let touchStartX = 0;
+
+  const getVisibleCount = () => 1;
+
+  const getMaxIndex = () => Math.max(0, GALLERY_ITEMS.length - getVisibleCount());
+
+  const renderDots = () => {
+    const maxIndex = getMaxIndex();
+    dotsContainer.innerHTML = "";
+    for (let i = 0; i <= maxIndex; i++) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = `gallery-dot${i === currentIndex ? " active" : ""}`;
+      dot.setAttribute("aria-label", `Lihat slide ${i + 1}`);
+      dot.addEventListener("click", () => {
+        goTo(i);
+        restartAutoSlide();
+      });
+      dotsContainer.appendChild(dot);
+    }
+  };
+
+  const updateTrack = () => {
+    const slides = track.children;
+    if (!slides.length) return;
+    const maxIndex = getMaxIndex();
+    if (currentIndex > maxIndex) currentIndex = maxIndex;
+
+    const firstSlide = slides[0];
+    const styles = window.getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
+    const step = firstSlide.getBoundingClientRect().width + gap;
+    track.style.transform = `translateX(-${currentIndex * step}px)`;
+
+    dotsContainer.querySelectorAll(".gallery-dot").forEach((dot, idx) => {
+      dot.classList.toggle("active", idx === currentIndex);
+    });
+  };
+
+  const goTo = (index) => {
+    const maxIndex = getMaxIndex();
+    if (maxIndex === 0) {
+      currentIndex = 0;
+    } else if (index < 0) {
+      currentIndex = maxIndex;
+    } else if (index > maxIndex) {
+      currentIndex = 0;
+    } else {
+      currentIndex = index;
+    }
+    updateTrack();
+  };
+
+  const stopAutoSlide = () => {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  };
+
+  const startAutoSlide = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    stopAutoSlide();
+    autoTimer = setInterval(() => {
+      goTo(currentIndex + 1);
+    }, 3500);
+  };
+
+  const restartAutoSlide = () => {
+    stopAutoSlide();
+    startAutoSlide();
+  };
+
+  prevBtn.addEventListener("click", () => {
+    goTo(currentIndex - 1);
+    restartAutoSlide();
+  });
+
+  nextBtn.addEventListener("click", () => {
+    goTo(currentIndex + 1);
+    restartAutoSlide();
+  });
+
+  const shell = viewport.closest(".gallery-shell");
+  if (shell) {
+    shell.addEventListener("mouseenter", stopAutoSlide);
+    shell.addEventListener("mouseleave", startAutoSlide);
+    shell.addEventListener("focusin", stopAutoSlide);
+    shell.addEventListener("focusout", startAutoSlide);
+  }
+
+  viewport.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      stopAutoSlide();
+    },
+    { passive: true }
+  );
+
+  viewport.addEventListener(
+    "touchend",
+    (e) => {
+      const deltaX = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(deltaX) > 40) {
+        goTo(deltaX < 0 ? currentIndex + 1 : currentIndex - 1);
+      }
+      startAutoSlide();
+    },
+    { passive: true }
+  );
+
+  window.addEventListener("resize", () => {
+    renderDots();
+    updateTrack();
+  });
+
+  renderDots();
+  updateTrack();
+  startAutoSlide();
+}
+
+/* ---------- 10. FULL-IMAGE LIGHTBOX FOR ALL PHOTOS ---------- */
+function initImageLightbox() {
+  const lightbox = document.getElementById("imageLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const closeBtn = document.getElementById("lightboxClose");
+  if (!lightbox || !lightboxImg || !closeBtn) return;
+
+  const openLightbox = (img) => {
+    const src = img.currentSrc || img.src;
+    if (!src) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = img.alt || "Foto penuh";
+    if (lightboxCaption) {
+      lightboxCaption.textContent = img.alt || "";
+    }
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+  };
+
+  const closeLightbox = () => {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    lightboxImg.removeAttribute("src");
+    lightboxImg.alt = "";
+    if (lightboxCaption) lightboxCaption.textContent = "";
+  };
+
+  document.addEventListener("click", (e) => {
+    const targetImg = e.target.closest("main img, .modal-cert");
+    if (!targetImg || targetImg === lightboxImg) return;
+    e.stopPropagation();
+    openLightbox(targetImg);
+  });
+
+  closeBtn.addEventListener("click", closeLightbox);
+
+  lightbox.addEventListener("mousedown", (e) => {
+    if (e.target === lightbox || e.target.classList.contains("lightbox-dialog")) {
+      closeLightbox();
+    }
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightbox.classList.contains("open")) {
+      closeLightbox();
     }
   });
 }

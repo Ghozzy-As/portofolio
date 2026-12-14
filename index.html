@@ -68,6 +68,7 @@
       <a href="#about" class="nav-link">Tentang</a>
       <a href="#skills" class="nav-link">Yang Dipelajari</a>
       <a href="#projects" class="nav-link">Projek</a>
+      <a href="#gallery" class="nav-link">Galery</a>
       <a href="#contact" class="nav-link">Kontak</a>
     </nav>
 
@@ -378,11 +379,41 @@
       </div>
     </section>
 
+    <!-- Gallery Section -->
+    <section class="section gallery-section" id="gallery">
+      <div class="section-heading reveal">
+        <div>
+          <div class="kicker">04 / GALERY</div>
+          <h2>Potret singkat, <span class="gradient-text">tentang diriku.</span></h2>
+        </div>
+      </div>
+
+      <div class="gallery-shell reveal">
+        <button class="gallery-nav gallery-prev" id="galleryPrev" type="button" aria-label="Gambar sebelumnya">
+          &#8249;
+        </button>
+
+        <div class="gallery-viewport" id="galleryViewport">
+          <div class="gallery-track" id="galleryTrack">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <button class="gallery-nav gallery-next" id="galleryNext" type="button" aria-label="Gambar berikutnya">
+          &#8250;
+        </button>
+      </div>
+
+      <div class="gallery-controls reveal">
+        <div class="gallery-dots" id="galleryDots" role="tablist" aria-label="Pilih slide galeri"></div>
+      </div>
+    </section>
+
     <!-- Contact Section -->
     <section class="section contact-section" id="contact">
       <div class="contact-panel reveal">
         <div class="contact-orb" aria-hidden="true"></div>
-        <div class="kicker">04 / SAY HELLO</div>
+        <div class="kicker">05 / SAY HELLO</div>
         <h2>Masih banyak yang<br /><span class="gradient-text">ingin saya pelajari.</span></h2>
         <p>
           Terima kasih sudah berkunjung. Jika ingin bertukar ide, berdiskusi, atau memberi masukan,
@@ -415,6 +446,15 @@
       <p id="modalNote"></p>
       <div class="modal-tech" id="modalTech"></div>
       <div class="modal-foot">Setiap percobaan adalah bagian dari proses. ✦</div>
+    </div>
+  </div>
+
+  <!-- Full-Image Lightbox -->
+  <div class="lightbox-backdrop" id="imageLightbox" aria-hidden="true">
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Pratinjau foto penuh">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup foto">×</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
     </div>
   </div>
 
