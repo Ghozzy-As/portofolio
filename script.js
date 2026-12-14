@@ -47,14 +47,14 @@ const PROJECTS = [
   {
     id: 5,
     category: "Bahasa Inggris",
-    icon: "🕌",
-    title: "02. Daily Activity in the Pesantren",
-    desc: "Menceritakan rutinitas harian di pesantren menggunakan bahasa Inggris.",
+    icon: "🌆",
+    title: "02. Daily Activity in Jogja",
+    desc: "Menceritakan rutinitas ketika bertugas ke jogja menggunakan bahasa Inggris.",
     tech: ["Daily Routine", "Speaking", "English"],
-    note: "Latihan mendeskripsikan jadwal dan aktivitas sehari-hari di pesantren secara runtut.",
+    note: "Latihan mendeskripsikan jadwal dan aktivitas ketika pergi ke jogja.",
     media: {
       type: "drive",
-      id: ""
+      id: "https://drive.google.com/file/d/1FHjYwQr4J_WH6hv0KkFTUm81ekVwce3D/view?usp=drive_link"
     }
   },
   {

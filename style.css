@@ -1301,6 +1301,49 @@ p {
   font-size: 12px;
 }
 
+.social-circles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.social-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--panel-2);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.25s ease,
+              border-color 0.25s ease,
+              color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.social-circle svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.social-circle:hover {
+  transform: translateY(-3px) scale(1.06);
+  background: var(--choco);
+  border-color: var(--choco);
+  color: #fffaf3;
+  box-shadow: var(--shadow-md);
+}
+
+.social-circle:active {
+  transform: scale(0.96);
+}
+
 /* =========================================
    FOOTER
 ========================================= */
