@@ -1874,6 +1874,7 @@ body.is-loading {
   margin-bottom: 10px;
 }
 
+
 .loader-percent {
   color: var(--choco);
   font-weight: 600;
