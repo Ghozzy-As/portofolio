@@ -6,11 +6,12 @@ const PROJECTS = [
   {
     id: 1,
     category: "Web",
-    icon: "🥗",
-    title: "Web Pencari Resep",
-    desc: "Eksperimen kecil untuk mencari dan menyimpan inspirasi resep.",
-    tech: ["HTML", "JavaScript", "API"],
-    note: "Belajar mengambil data dari API, memahami JSON, dan menampilkan hasil secara dinamis."
+    icon: "📘",
+    title: "Web Tugas Belajar",
+    desc: "Kumpulan list tugas-tugas belajar yang dibuat dalam satu halaman.",
+    tech: ["HTML", "CSS", "JavaScript", "React", "JSON"],
+    note: "Membuat halaman web khusus untuk mengumpulkan dan menampilkan link-link tugas belajar yang tersimpan dalam format JSON, memudahkan akses dan pengelolaan materi.",
+    src: "https://tugas-studyflow.vercel.app/"
   },
   {
     id: 2,
@@ -44,12 +45,12 @@ const PROJECTS = [
   },
   {
     id: 3,
-    category: "Web",
-    icon: "📒",
-    title: "Catatan Uang Jajan",
-    desc: "Konsep aplikasi sederhana untuk mencatat pemasukan dan pengeluaran.",
-    tech: ["JavaScript", "CSS"],
-    note: "Melatih pengolahan array, state sederhana, dan penyimpanan data lokal."
+    category: "",
+    icon: "📖",
+    title: "Tasmi' Juz 28",
+    desc: "Setoran hafalan Al-Qur'an juz 28 sekali duduk.",
+    tech: ["Tasmi'", "Al-Qur'an"],
+    note: "Alhamdulillah, Setoran Juz 28 sekali duduk."
   },
   {
     id: 4,
