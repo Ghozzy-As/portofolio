@@ -14,10 +14,30 @@ const PROJECTS = [
   },
   {
     id: 2,
-    category: "Mahir.dev",
+    category: "Sertifikat",
+    icon: "🎓",
+    title: "Sertifikat Hour of Code — Microsoft",
+    desc: "Certificate of Completion Hour of Code (Minecraft) atas nama Ghozy Aslam, disponsori oleh Microsoft.",
+    tech: ["Code.org", "Minecraft", "Computer Science", "Certificate"],
+    note: "Sertifikat resmi Hour of Code dari Code.org bersama Microsoft atas nama Ghozy Aslam untuk pemahaman konsep dasar Computer Science.",
+    certificate: "images/sertifikat1.jpg"
+  },
+  {
+    id: 12,
+    category: "Sertifikat",
+    icon: "🏆",
+    title: "Sertifikat Hour of Code — Google",
+    desc: "Certificate of Completion Hour of Code (Minecraft) atas nama Ghozy Aslam, disponsori oleh Google.",
+    tech: ["Code.org", "Google", "Computer Science", "Certificate"],
+    note: "Sertifikat resmi Hour of Code dari Code.org bersama Google atas nama Ghozy Aslam untuk pemahaman konsep dasar Computer Science.",
+    certificate: "images/sertifikat2.jpg"
+  },
+  {
+    id: 13,
+    category: "Sertifikat",
     icon: "🎓",
     title: "Sertifikat Dasar Web Development",
-    desc: "Sertifikasi penyelesaian kursus Dasar Web Development dari Mahir.dev Academy.",
+    desc: "Sertifikasi penyelesaian kursus Dasar Web Development dari Mahir.dev Academy..",
     tech: ["Mahir.dev", "Web Development", "Certificate"],
     note: "Sertifikat resmi Mahir.dev Academy atas nama Ghozy Aslam untuk kompetensi Dasar Web Development.",
     certificate: "images/sertifikat.png"
