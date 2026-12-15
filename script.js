@@ -45,12 +45,16 @@ const PROJECTS = [
   },
   {
     id: 3,
-    category: "",
+    category: "Tasmi'",
     icon: "📖",
     title: "Tasmi' Juz 28",
     desc: "Setoran hafalan Al-Qur'an juz 28 sekali duduk.",
     tech: ["Tasmi'", "Al-Qur'an"],
-    note: "Alhamdulillah, Setoran Juz 28 sekali duduk."
+    note: "Alhamdulillah, Setoran Juz 28 sekali duduk.",
+    media: {
+      type: "drive",
+      id: ""
+    }
   },
   {
     id: 4,
